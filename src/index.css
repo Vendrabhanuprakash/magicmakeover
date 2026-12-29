@@ -1,0 +1,156 @@
+@import "tailwindcss";
+
+:root {
+  --lt-cream: #FFF8EC;
+  --lt-cream-deep: #F6ECD9;
+  --lt-plum: #412C55;
+  --lt-plum-soft: #5E4575;
+  --lt-teal: #397F79;
+  --lt-teal-light: #E4F2F0;
+  --lt-rose: #D76F85;
+  --lt-rose-light: #FCE9ED;
+  --lt-gold: #F5C76B;
+  --lt-gold-deep: #B87B14;
+  --lt-border: rgba(65, 44, 85, 0.14);
+  --lt-shadow: 0 8px 24px -8px rgba(65, 44, 85, 0.14);
+  --font-display: ui-rounded, 'SF Pro Rounded', 'Nunito', 'Quicksand', 'Fredoka', 'Varela Round', 'Trebuchet MS', system-ui, -apple-system, sans-serif;
+  --font-body: 'Nunito', 'Plus Jakarta Sans', ui-rounded, 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: var(--lt-cream);
+    color: var(--lt-plum);
+    font-family: var(--font-body);
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior: none;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+  }
+}
+
+/* Warm storybook parlor backdrop for tablet & desktop viewports */
+.bg-parlor-backdrop {
+  background-color: #FFF8EC;
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(245, 199, 107, 0.18) 0%, transparent 44%),
+    radial-gradient(circle at 86% 22%, rgba(215, 111, 133, 0.11) 0%, transparent 42%),
+    radial-gradient(circle at 50% 92%, rgba(57, 127, 121, 0.09) 0%, transparent 48%),
+    radial-gradient(rgba(65, 44, 85, 0.045) 1.25px, transparent 1.25px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Safe area support for mobile notches and home indicators */
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.pt-safe {
+  padding-top: max(0.5rem, env(safe-area-inset-top));
+}
+
+/* Gentle boutique transitions (compositor-only) */
+@keyframes lt-sparkle-float {
+  0%, 100% {
+    opacity: 0.45;
+    transform: translateY(0px) scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1.06);
+  }
+}
+
+@keyframes lt-curtain-left {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-102%);
+  }
+}
+
+@keyframes lt-curtain-right {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(102%);
+  }
+}
+
+.animate-sparkle {
+  animation: lt-sparkle-float 2.2s ease-in-out infinite;
+}
+
+.animate-curtain-left {
+  animation: lt-curtain-left 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-curtain-right {
+  animation: lt-curtain-right 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Respect both OS reduced-motion and in-game reduced-motion toggle */
+@media (prefers-reduced-motion: reduce) {
+  .animate-sparkle,
+  .animate-curtain-left,
+  .animate-curtain-right {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+.reduced-motion .animate-sparkle,
+.reduced-motion .animate-curtain-left,
+.reduced-motion .animate-curtain-right {
+  animation: none !important;
+}
+
+.reduced-motion *,
+.reduced-motion *::before,
+.reduced-motion *::after {
+  transition-duration: 0.01ms !important;
+  animation-duration: 0.01ms !important;
+}
+
+/* Clean accessible focus rings */
+:focus-visible {
+  outline: 3px solid var(--lt-teal);
+  outline-offset: 2px;
+}
+
+/* Subtle custom scrollbars inside internal grids */
+.lt-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.lt-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(65, 44, 85, 0.22);
+  border-radius: 9999px;
+}
+
+.lt-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}

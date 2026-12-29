@@ -1,0 +1,1173 @@
+{
+  "version": 1,
+  "styleBible": "Lantern & Thread",
+  "viewBox": "0 0 400 500",
+  "anchors": {
+    "head": [
+      200,
+      115
+    ],
+    "leftShoulder": [
+      145,
+      200
+    ],
+    "rightShoulder": [
+      255,
+      200
+    ],
+    "waist": [
+      200,
+      280
+    ],
+    "hips": [
+      200,
+      330
+    ],
+    "leftFoot": [
+      165,
+      458
+    ],
+    "rightFoot": [
+      235,
+      458
+    ]
+  },
+  "wardrobe": [
+    {
+      "id": "dress-lantern",
+      "category": "clothes",
+      "svgKey": "dress-lantern",
+      "viewBox": "0 0 400 500",
+      "layerOrder": [
+        "lower-outfit",
+        "upper-outfit",
+        "shoes"
+      ],
+      "anchorMapping": [
+        "shoulders:(145,200)/(255,200)",
+        "waist:(200,280)",
+        "hips:(200,330)",
+        "feet:(165,458)/(235,458)"
+      ],
+      "defaultPaletteId": "lake",
+      "palettes": [
+        "lake",
+        "sun",
+        "rose",
+        "forest"
+      ],
+      "tags": [
+        "cozy"
+      ],
+      "allowedCustomerIds": [
+        "mira",
+        "pip",
+        "nia"
+      ],
+      "creator": "VBP Games",
+      "sourcePath": "src/art/registry.tsx",
+      "licenseId": "VBP-Original-Commercial"
+    },
+    {
+      "id": "dress-garden",
+      "category": "clothes",
+      "svgKey": "dress-garden",
+      "viewBox": "0 0 400 500",
+      "layerOrder": [
+        "lower-outfit",
+        "upper-outfit",
+        "shoes"
+      ],
+      "anchorMapping": [
+        "shoulders:(145,200)/(255,200)",
+        "waist:(200,280)",
+        "hips:(200,330)",
+        "feet:(165,458)/(235,458)"
+      ],
+      "defaultPaletteId": "stream",
+      "palettes": [
+        "stream",
+        "buttercup",
+        "meadow",
+        "blossom"
+      ],
+      "tags": [
+        "floral"
+      ],
+      "allowedCustomerIds": [
+        "mira",
+        "pip",
+        "nia"
+      ],
+      "creator": "VBP Games",
+      "sourcePath": "src/art/registry.tsx",
+      "licenseId": "VBP-Original-Commercial"
+    },
+    {
+      "id": "outfit-kite",
+      "category": "clothes",
+      "svgKey": "outfit-kite",
+      "viewBox": "0 0 400 500",
+      "layerOrder": [
+        "lower-outfit",
+        "upper-outfit",
+        "shoes"
+      ],
+      "anchorMapping": [
+        "shoulders:(145,200)/(255,200)",
+        "waist:(200,280)",
+        "hips:(200,330)",
+        "feet:(165,458)/(235,458)"
+      ],
+      "defaultPaletteId": "sky",
+      "palettes": [
+        "sky",
+        "amber",
+        "berry",
+        "sage"
+      ],
+      "tags": [
+        "playful"
+      ],
+      "allowedCustomerIds": [
+        "mira",
+        "pip",
+        "nia"
+      ],
+      "creator": "VBP Games",
+      "sourcePath": "src/art/registry.tsx",
+      "licenseId": "VBP-Original-Commercial"
+    },
+    {
+      "id": "dress-moon",
+      "category": "clothes",
+      "svgKey": "dress-moon",
+      "viewBox": "0 0 400 500",
+      "layerOrder": [
+        "lower-outfit",
+        "upper-outfit",
+        "shoes"
+      ],
+      "anchorMapping": [
+        "shoulders:(145,200)/(255,200)",
+        "waist:(200,280)",
+        "hips:(200,330)",
+        "feet:(165,458)/(235,458)"
+      ],
+      "defaultPaletteId": "indigo",
+      "palettes": [
+        "indigo",
+        "starlight",
+        "plum",
+        "teal"
+      ],
+      "tags": [
+        "star"
+      ],
+      "allowedCustomerIds": [
+        "mira",
+        "pip",
+        "nia"
+      ],
+      "creator": "VBP Games",
+      "sourcePath": "src/art/registry.tsx",
+      "licenseId": "VBP-Original-Commercial"
+    },
+    {
+      "id": "outfit-raincoat",
+      "category": "clothes",
+      "svgKey": "outfit-raincoat",
+      "viewBox": "0 0 400 500",
+      "layerOrder": [
+        "lower-outfit",
+        "upper-outfit",
+        "shoes"
+      ],
+      "anchorMapping": [
+        "shoulders:(145,200)/(255,200)",
+        "waist:(200,280)",
+        "hips:(200,330)",
+        "feet:(165,458)/(235,458)"
+      ],
+      "defaultPaletteId": "drizzle",
+      "palettes": [
+        "drizzle",
+        "sunbeam",
+        "petal",
+        "moss"
+      ],
+      "tags": [
+        "cozy"
+      ],
+      "allowedCustomerIds": [
+        "mira",
+        "pip",
+        "nia"
+      ],
+      "creator": "VBP Games",
+      "sourcePath": "src/art/registry.tsx",
+      "licenseId": "VBP-Original-Commercial"
+    },
+    {
+      "id": "dress-flower",
+      "category": "clothes",
+      "svgKey": "dress-flower",
+      "viewBox": "0 0 400 500",
+      "layerOrder": [
+        "lower-outfit",
+        "upper-outfit",
+        "shoes"
+      ],
+      "anchorMapping": [
+        "shoulders:(145,200)/(255,200)",
+        "waist:(200,280)",
+        "hips:(200,330)",
+        "feet:(165,458)/(235,458)"
+      ],
+      "defaultPaletteId": "bellflower",
+      "palettes": [
+        "bellflower",
+        "marigold",
+        "camellia",
+        "clover"
+      ],
+      "tags": [
+        "floral"
+      ],
+      "allowedCustomerIds": [
+        "mira",
+        "pip",
+        "nia"
+      ],
+      "creator": "VBP Games",
+      "sourcePath": "src/art/registry.tsx",
+      "licenseId": "VBP-Original-Commercial"
+    },
+    {
+      "id": "outfit-patchwork",
+      "category": "clothes",
+      "svgKey": "outfit-patchwork",
+      "viewBox": "0 0 400 500",
+      "layerOrder": [
+        "lower-outfit",
+        "upper-outfit",
+        "shoes"
+      ],
+      "anchorMapping": [
+        "shoulders:(145,200)/(255,200)",
+        "waist:(200,280)",
+        "hips:(200,330)",
+        "feet:(165,458)/(235,458)"
+      ],
+      "defaultPaletteId": "denim",
+      "palettes": [
+        "denim",
+        "honey",
+        "rosewood",
+        "pine"
+      ],
+      "tags": [
+        "playful",
+        "cozy"
+      ],
+      "allowedCustomerIds": [
+        "mira",
+        "pip",
+        "nia"
+      ],
+      "creator": "VBP Games",
+      "sourcePath": "src/art/registry.tsx",
+      "licenseId": "VBP-Original-Commercial"
+    },
+    {
+      "id": "outfit-lantern-coat",
+      "category": "clothes",
+      "svgKey": "outfit-lantern-coat",
+      "viewBox": "0 0 400 500",
+      "layerOrder": [
+        "lower-outfit",
+        "upper-outfit",
+        "shoes"
+      ],
+      "anchorMapping": [
+        "shoulders:(145,200)/(255,200)",
+        "waist:(200,280)",
+        "hips:(200,330)",
+        "feet:(165,458)/(235,458)"
+      ],
+      "defaultPaletteId": "harbor",
+      "palettes": [
+        "harbor",
+        "ochre",
+        "mulberry",
+        "cedar"
+      ],
+      "tags": [
+        "cozy"
+      ],
+      "allowedCustomerIds": [
+        "mira",
+        "pip",
+        "nia"
+      ],
+      "creator": "VBP Games",
+      "sourcePath": "src/art/registry.tsx",
+      "licenseId": "VBP-Original-Commercial"
+    },
+    {
+      "id": "dress-constellation",
+      "category": "clothes",
+      "svgKey": "dress-constellation",
+      "viewBox": "0 0 400 500",
+      "layerOrder": [
+        "lower-outfit",
+        "upper-outfit",
+        "shoes"
+      ],
+      "anchorMapping": [
+        "shoulders:(145,200)/(255,200)",
+        "waist:(200,280)",
+        "hips:(200,330)",
+        "feet:(165,458)/(235,458)"
+      ],
+      "defaultPaletteId": "midnight",
+      "palettes": [
+        "midnight",
+        "comet",
+        "twilight",
+        "aurora"
+      ],
+      "tags": [
+        "star"
+      ],
+      "allowedCustomerIds": [
+        "mira",
+        "pip",
+        "nia"
+      ],
+      "creator": "VBP Games",
+      "sourcePath": "src/art/registry.tsx",
+      "licenseId": "VBP-Original-Commercial"
+    },
+    {
+      "id": "outfit-library",
+      "category": "clothes",
+      "svgKey": "outfit-library",
+      "viewBox": "0 0 400 500",
+      "layerOrder": [
+        "lower-outfit",
+        "upper-outfit",
+        "shoes"
+      ],
+      "anchorMapping": [
+        "shoulders:(145,200)/(255,200)",
+        "waist:(200,280)",
+        "hips:(200,330)",
+        "feet:(165,458)/(235,458)"
+      ],
+      "defaultPaletteId": "slate-blue",
+      "palettes": [
+        "slate-blue",
+        "mustard",
+        "tea-rose",
+        "fern"
+      ],
+      "tags": [
+        "cozy"
+      ],
+      "allowedCustomerIds": [
+        "mira",
+        "pip",
+        "nia"
+      ],
+      "creator": "VBP Games",
+      "sourcePath": "src/art/registry.tsx",
+      "licenseId": "VBP-Original-Commercial"
+    },
+    {
+      "id": "dress-petal",
+      "category": "clothes",
+      "svgKey": "dress-petal",
+      "viewBox": "0 0 400 500",
+      "layerOrder": [
+        "lower-outfit",
+        "upper-outfit",
+        "shoes"
+      ],
+      "anchorMapping": [
+        "shoulders:(145,200)/(255,200)",
+        "waist:(200,280)",
+        "hips:(200,330)",
+        "feet:(165,458)/(235,458)"
+      ],
+      "defaultPaletteId": "periwinkle",
+      "palettes": [
+        "periwinkle",
+        "daffodil",
+        "peony",
+        "willow"
+      ],
+      "tags": [
+        "floral"
+      ],
+      "allowedCustomerIds": [
+        "mira",
+        "pip",
+        "nia"
+      ],
+      "creator": "VBP Games",
+      "sourcePath": "src/art/registry.tsx",
+      "licenseId": "VBP-Original-Commercial"
+    },
+    {
+      "id": "outfit-stage",
+      "category": "clothes",
+      "svgKey": "outfit-stage",
+      "viewBox": "0 0 400 500",
+      "layerOrder": [
+        "lower-outfit",
+        "upper-outfit",
+        "shoes"
+      ],
+      "anchorMapping": [
+        "shoulders:(145,200)/(255,200)",
+        "waist:(200,280)",
+        "hips:(200,330)",
+        "feet:(165,458)/(235,458)"
+      ],
+      "defaultPaletteId": "cobalt",
+      "palettes": [
+        "cobalt",
+        "spotlight",
+        "velvet",
+        "emerald"
+      ],
+      "tags": [
+        "playful"
+      ],
+      "allowedCustomerIds": [
+        "mira",
+        "pip",
+        "nia"
+      ],
+      "creator": "VBP Games",
+      "sourcePath": "src/art/registry.tsx",
+      "licenseId": "VBP-Original-Commercial"
+    },
+    {
+      "id": "dress-kite",
+      "category": "clothes",
+      "svgKey": "dress-kite",
+      "viewBox": "0 0 400 500",
+      "layerOrder": [
+        "lower-outfit",
+        "upper-outfit",
+        "shoes"
+      ],
+      "anchorMapping": [
+        "shoulders:(145,200)/(255,200)",
+        "waist:(200,280)",
+        "hips:(200,330)",
+        "feet:(165,458)/(235,458)"
+      ],
+      "defaultPaletteId": "breeze",
+      "palettes": [
+        "breeze",
+        "sunlit",
+        "coral",
+        "lagoon"
+      ],
+      "tags": [
+        "playful"
+      ],
+      "allowedCustomerIds": [
+        "mira",
+        "pip",
+        "nia"
+      ],
+      "creator": "VBP Games",
+      "sourcePath": "src/art/registry.tsx",
+      "licenseId": "VBP-Original-Commercial"
+    },
+    {
+      "id": "outfit-moon",
+      "category": "clothes",
+      "svgKey": "outfit-moon",
+      "viewBox": "0 0 400 500",
+      "layerOrder": [
+        "lower-outfit",
+        "upper-outfit",
+        "shoes"
+      ],
+      "anchorMapping": [
+        "shoulders:(145,200)/(255,200)",
+        "waist:(200,280)",
+        "hips:(200,330)",
+        "feet:(165,458)/(235,458)"
+      ],
+      "defaultPaletteId": "nebula",
+      "palettes": [
+        "nebula",
+        "solstice",
+        "amethyst",
+        "deep-teal"
+      ],
+      "tags": [
+        "star"
+      ],
+      "allowedCustomerIds": [
+        "mira",
+        "pip",
+        "nia"
+      ],
+      "creator": "VBP Games",
+      "sourcePath": "src/art/registry.tsx",
+      "licenseId": "VBP-Original-Commercial"
+    },
+    {
+      "id": "dress-parade",
+      "category": "clothes",
+      "svgKey": "dress-parade",
+      "viewBox": "0 0 400 500",
+      "layerOrder": [
+        "lower-outfit",
+        "upper-outfit",
+        "shoes"
+      ],
+      "anchorMapping": [
+        "shoulders:(145,200)/(255,200)",
+        "waist:(200,280)",
+        "hips:(200,330)",
+        "feet:(165,458)/(235,458)"
+      ],
+      "defaultPaletteId": "festive-blue",
+      "palettes": [
+        "festive-blue",
+        "lantern-gold",
+        "confetti",
+        "garland"
+      ],
+      "tags": [
+        "star",
+        "playful"
+      ],
+      "allowedCustomerIds": [
+        "mira",
+        "pip",
+        "nia"
+      ],
+      "creator": "VBP Games",
+      "sourcePath": "src/art/registry.tsx",
+      "licenseId": "VBP-Original-Commercial"
+    },
+    {
+      "id": "hair-bob",
+      "category": "hair",
+      "svgKey": "hair-bob",
+      "viewBox": "0 0 400 500",
+      "layerOrder": [
+        "back-hair",
+        "front-hair"
+      ],
+      "anchorMapping": [
+        "head:(200,115)"
+      ],
+      "defaultPaletteId": null,
+      "palettes": [],
+      "tags": [],
+      "allowedCustomerIds": [
+        "mira",
+        "pip",
+        "nia"
+      ],
+      "creator": "VBP Games",
+      "sourcePath": "src/art/registry.tsx",
+      "licenseId": "VBP-Original-Commercial"
+    },
+    {
+      "id": "hair-curls",
+      "category": "hair",
+      "svgKey": "hair-curls",
+      "viewBox": "0 0 400 500",
+      "layerOrder": [
+        "back-hair",
+        "front-hair"
+      ],
+      "anchorMapping": [
+        "head:(200,115)"
+      ],
+      "defaultPaletteId": null,
+      "palettes": [],
+      "tags": [],
+      "allowedCustomerIds": [
+        "mira",
+        "pip",
+        "nia"
+      ],
+      "creator": "VBP Games",
+      "sourcePath": "src/art/registry.tsx",
+      "licenseId": "VBP-Original-Commercial"
+    },
+    {
+      "id": "hair-braids",
+      "category": "hair",
+      "svgKey": "hair-braids",
+      "viewBox": "0 0 400 500",
+      "layerOrder": [
+        "back-hair",
+        "front-hair"
+      ],
+      "anchorMapping": [
+        "head:(200,115)"
+      ],
+      "defaultPaletteId": null,
+      "palettes": [],
+      "tags": [],
+      "allowedCustomerIds": [
+        "mira",
+        "pip",
+        "nia"
+      ],
+      "creator": "VBP Games",
+      "sourcePath": "src/art/registry.tsx",
+      "licenseId": "VBP-Original-Commercial"
+    },
+    {
+      "id": "hair-waves",
+      "category": "hair",
+      "svgKey": "hair-waves",
+      "viewBox": "0 0 400 500",
+      "layerOrder": [
+        "back-hair",
+        "front-hair"
+      ],
+      "anchorMapping": [
+        "head:(200,115)"
+      ],
+      "defaultPaletteId": null,
+      "palettes": [],
+      "tags": [],
+      "allowedCustomerIds": [
+        "mira",
+        "pip",
+        "nia"
+      ],
+      "creator": "VBP Games",
+      "sourcePath": "src/art/registry.tsx",
+      "licenseId": "VBP-Original-Commercial"
+    },
+    {
+      "id": "hair-bun",
+      "category": "hair",
+      "svgKey": "hair-bun",
+      "viewBox": "0 0 400 500",
+      "layerOrder": [
+        "back-hair",
+        "front-hair"
+      ],
+      "anchorMapping": [
+        "head:(200,115)"
+      ],
+      "defaultPaletteId": null,
+      "palettes": [],
+      "tags": [],
+      "allowedCustomerIds": [
+        "mira",
+        "pip",
+        "nia"
+      ],
+      "creator": "VBP Games",
+      "sourcePath": "src/art/registry.tsx",
+      "licenseId": "VBP-Original-Commercial"
+    },
+    {
+      "id": "hair-shorthawk",
+      "category": "hair",
+      "svgKey": "hair-shorthawk",
+      "viewBox": "0 0 400 500",
+      "layerOrder": [
+        "back-hair",
+        "front-hair"
+      ],
+      "anchorMapping": [
+        "head:(200,115)"
+      ],
+      "defaultPaletteId": null,
+      "palettes": [],
+      "tags": [],
+      "allowedCustomerIds": [
+        "mira",
+        "pip",
+        "nia"
+      ],
+      "creator": "VBP Games",
+      "sourcePath": "src/art/registry.tsx",
+      "licenseId": "VBP-Original-Commercial"
+    },
+    {
+      "id": "acc-cloud-pin",
+      "category": "accessory",
+      "svgKey": "acc-cloud-pin",
+      "viewBox": "0 0 400 500",
+      "layerOrder": [
+        "accessories"
+      ],
+      "anchorMapping": [
+        "head:(200,115)",
+        "shoulders:(145,200)/(255,200)",
+        "waist:(200,280)"
+      ],
+      "defaultPaletteId": null,
+      "palettes": [],
+      "tags": [
+        "cozy"
+      ],
+      "allowedCustomerIds": [
+        "mira",
+        "pip",
+        "nia"
+      ],
+      "creator": "VBP Games",
+      "sourcePath": "src/art/registry.tsx",
+      "licenseId": "VBP-Original-Commercial"
+    },
+    {
+      "id": "acc-leaf-clip",
+      "category": "accessory",
+      "svgKey": "acc-leaf-clip",
+      "viewBox": "0 0 400 500",
+      "layerOrder": [
+        "accessories"
+      ],
+      "anchorMapping": [
+        "head:(200,115)",
+        "shoulders:(145,200)/(255,200)",
+        "waist:(200,280)"
+      ],
+      "defaultPaletteId": null,
+      "palettes": [],
+      "tags": [
+        "floral"
+      ],
+      "allowedCustomerIds": [
+        "mira",
+        "pip",
+        "nia"
+      ],
+      "creator": "VBP Games",
+      "sourcePath": "src/art/registry.tsx",
+      "licenseId": "VBP-Original-Commercial"
+    },
+    {
+      "id": "acc-star-brooch",
+      "category": "accessory",
+      "svgKey": "acc-star-brooch",
+      "viewBox": "0 0 400 500",
+      "layerOrder": [
+        "accessories"
+      ],
+      "anchorMapping": [
+        "head:(200,115)",
+        "shoulders:(145,200)/(255,200)",
+        "waist:(200,280)"
+      ],
+      "defaultPaletteId": null,
+      "palettes": [],
+      "tags": [
+        "star"
+      ],
+      "allowedCustomerIds": [
+        "mira",
+        "pip",
+        "nia"
+      ],
+      "creator": "VBP Games",
+      "sourcePath": "src/art/registry.tsx",
+      "licenseId": "VBP-Original-Commercial"
+    },
+    {
+      "id": "acc-ribbon",
+      "category": "accessory",
+      "svgKey": "acc-ribbon",
+      "viewBox": "0 0 400 500",
+      "layerOrder": [
+        "accessories"
+      ],
+      "anchorMapping": [
+        "head:(200,115)",
+        "shoulders:(145,200)/(255,200)",
+        "waist:(200,280)"
+      ],
+      "defaultPaletteId": null,
+      "palettes": [],
+      "tags": [
+        "playful"
+      ],
+      "allowedCustomerIds": [
+        "mira",
+        "pip",
+        "nia"
+      ],
+      "creator": "VBP Games",
+      "sourcePath": "src/art/registry.tsx",
+      "licenseId": "VBP-Original-Commercial"
+    },
+    {
+      "id": "acc-lantern-bag",
+      "category": "accessory",
+      "svgKey": "acc-lantern-bag",
+      "viewBox": "0 0 400 500",
+      "layerOrder": [
+        "accessories"
+      ],
+      "anchorMapping": [
+        "head:(200,115)",
+        "shoulders:(145,200)/(255,200)",
+        "waist:(200,280)"
+      ],
+      "defaultPaletteId": null,
+      "palettes": [],
+      "tags": [
+        "gold"
+      ],
+      "allowedCustomerIds": [
+        "mira",
+        "pip",
+        "nia"
+      ],
+      "creator": "VBP Games",
+      "sourcePath": "src/art/registry.tsx",
+      "licenseId": "VBP-Original-Commercial"
+    },
+    {
+      "id": "acc-blue-scarf",
+      "category": "accessory",
+      "svgKey": "acc-blue-scarf",
+      "viewBox": "0 0 400 500",
+      "layerOrder": [
+        "accessories"
+      ],
+      "anchorMapping": [
+        "head:(200,115)",
+        "shoulders:(145,200)/(255,200)",
+        "waist:(200,280)"
+      ],
+      "defaultPaletteId": null,
+      "palettes": [],
+      "tags": [
+        "blue"
+      ],
+      "allowedCustomerIds": [
+        "mira",
+        "pip",
+        "nia"
+      ],
+      "creator": "VBP Games",
+      "sourcePath": "src/art/registry.tsx",
+      "licenseId": "VBP-Original-Commercial"
+    },
+    {
+      "id": "acc-flower-crown",
+      "category": "accessory",
+      "svgKey": "acc-flower-crown",
+      "viewBox": "0 0 400 500",
+      "layerOrder": [
+        "accessories"
+      ],
+      "anchorMapping": [
+        "head:(200,115)",
+        "shoulders:(145,200)/(255,200)",
+        "waist:(200,280)"
+      ],
+      "defaultPaletteId": null,
+      "palettes": [],
+      "tags": [
+        "floral"
+      ],
+      "allowedCustomerIds": [
+        "mira",
+        "pip",
+        "nia"
+      ],
+      "creator": "VBP Games",
+      "sourcePath": "src/art/registry.tsx",
+      "licenseId": "VBP-Original-Commercial"
+    },
+    {
+      "id": "acc-moon-pin",
+      "category": "accessory",
+      "svgKey": "acc-moon-pin",
+      "viewBox": "0 0 400 500",
+      "layerOrder": [
+        "accessories"
+      ],
+      "anchorMapping": [
+        "head:(200,115)",
+        "shoulders:(145,200)/(255,200)",
+        "waist:(200,280)"
+      ],
+      "defaultPaletteId": null,
+      "palettes": [],
+      "tags": [
+        "star"
+      ],
+      "allowedCustomerIds": [
+        "mira",
+        "pip",
+        "nia"
+      ],
+      "creator": "VBP Games",
+      "sourcePath": "src/art/registry.tsx",
+      "licenseId": "VBP-Original-Commercial"
+    },
+    {
+      "id": "acc-knit-hat",
+      "category": "accessory",
+      "svgKey": "acc-knit-hat",
+      "viewBox": "0 0 400 500",
+      "layerOrder": [
+        "accessories"
+      ],
+      "anchorMapping": [
+        "head:(200,115)",
+        "shoulders:(145,200)/(255,200)",
+        "waist:(200,280)"
+      ],
+      "defaultPaletteId": null,
+      "palettes": [],
+      "tags": [
+        "cozy"
+      ],
+      "allowedCustomerIds": [
+        "mira",
+        "pip",
+        "nia"
+      ],
+      "creator": "VBP Games",
+      "sourcePath": "src/art/registry.tsx",
+      "licenseId": "VBP-Original-Commercial"
+    },
+    {
+      "id": "acc-kite-pouch",
+      "category": "accessory",
+      "svgKey": "acc-kite-pouch",
+      "viewBox": "0 0 400 500",
+      "layerOrder": [
+        "accessories"
+      ],
+      "anchorMapping": [
+        "head:(200,115)",
+        "shoulders:(145,200)/(255,200)",
+        "waist:(200,280)"
+      ],
+      "defaultPaletteId": null,
+      "palettes": [],
+      "tags": [
+        "playful"
+      ],
+      "allowedCustomerIds": [
+        "mira",
+        "pip",
+        "nia"
+      ],
+      "creator": "VBP Games",
+      "sourcePath": "src/art/registry.tsx",
+      "licenseId": "VBP-Original-Commercial"
+    },
+    {
+      "id": "paint-gold-dots",
+      "category": "paint",
+      "svgKey": "paint-gold-dots",
+      "viewBox": "0 0 400 500",
+      "layerOrder": [
+        "fantasy-paint"
+      ],
+      "anchorMapping": [
+        "head:(200,115)"
+      ],
+      "defaultPaletteId": null,
+      "palettes": [],
+      "tags": [
+        "gold"
+      ],
+      "allowedCustomerIds": [
+        "mira",
+        "pip",
+        "nia"
+      ],
+      "creator": "VBP Games",
+      "sourcePath": "src/art/registry.tsx",
+      "licenseId": "VBP-Original-Commercial"
+    },
+    {
+      "id": "paint-petal-confetti",
+      "category": "paint",
+      "svgKey": "paint-petal-confetti",
+      "viewBox": "0 0 400 500",
+      "layerOrder": [
+        "fantasy-paint"
+      ],
+      "anchorMapping": [
+        "head:(200,115)"
+      ],
+      "defaultPaletteId": null,
+      "palettes": [],
+      "tags": [
+        "floral",
+        "playful"
+      ],
+      "allowedCustomerIds": [
+        "mira",
+        "pip",
+        "nia"
+      ],
+      "creator": "VBP Games",
+      "sourcePath": "src/art/registry.tsx",
+      "licenseId": "VBP-Original-Commercial"
+    },
+    {
+      "id": "paint-star-motif",
+      "category": "paint",
+      "svgKey": "paint-star-motif",
+      "viewBox": "0 0 400 500",
+      "layerOrder": [
+        "fantasy-paint"
+      ],
+      "anchorMapping": [
+        "head:(200,115)"
+      ],
+      "defaultPaletteId": null,
+      "palettes": [],
+      "tags": [
+        "star"
+      ],
+      "allowedCustomerIds": [
+        "mira",
+        "pip",
+        "nia"
+      ],
+      "creator": "VBP Games",
+      "sourcePath": "src/art/registry.tsx",
+      "licenseId": "VBP-Original-Commercial"
+    },
+    {
+      "id": "paint-blue-swirls",
+      "category": "paint",
+      "svgKey": "paint-blue-swirls",
+      "viewBox": "0 0 400 500",
+      "layerOrder": [
+        "fantasy-paint"
+      ],
+      "anchorMapping": [
+        "head:(200,115)"
+      ],
+      "defaultPaletteId": null,
+      "palettes": [],
+      "tags": [
+        "blue"
+      ],
+      "allowedCustomerIds": [
+        "mira",
+        "pip",
+        "nia"
+      ],
+      "creator": "VBP Games",
+      "sourcePath": "src/art/registry.tsx",
+      "licenseId": "VBP-Original-Commercial"
+    }
+  ],
+  "decor": [
+    {
+      "id": "decor-window-lantern",
+      "category": "decor",
+      "slot": "window",
+      "svgKey": "decor-window-lantern",
+      "viewBox": "0 0 400 500",
+      "layerOrder": [
+        "room-bg"
+      ],
+      "anchorMapping": [
+        "slot:window"
+      ],
+      "defaultPaletteId": null,
+      "tags": [],
+      "allowedCustomerIds": [
+        "mira",
+        "pip",
+        "nia"
+      ],
+      "creator": "VBP Games",
+      "sourcePath": "src/three/boutiqueScene3D.ts",
+      "licenseId": "VBP-Original-Commercial"
+    },
+    {
+      "id": "decor-patchwork-rug",
+      "category": "decor",
+      "slot": "floor",
+      "svgKey": "decor-patchwork-rug",
+      "viewBox": "0 0 400 500",
+      "layerOrder": [
+        "room-bg"
+      ],
+      "anchorMapping": [
+        "slot:floor"
+      ],
+      "defaultPaletteId": null,
+      "tags": [],
+      "allowedCustomerIds": [
+        "mira",
+        "pip",
+        "nia"
+      ],
+      "creator": "VBP Games",
+      "sourcePath": "src/three/boutiqueScene3D.ts",
+      "licenseId": "VBP-Original-Commercial"
+    },
+    {
+      "id": "decor-floral-pot",
+      "category": "decor",
+      "slot": "shelf",
+      "svgKey": "decor-floral-pot",
+      "viewBox": "0 0 400 500",
+      "layerOrder": [
+        "room-bg"
+      ],
+      "anchorMapping": [
+        "slot:shelf"
+      ],
+      "defaultPaletteId": null,
+      "tags": [],
+      "allowedCustomerIds": [
+        "mira",
+        "pip",
+        "nia"
+      ],
+      "creator": "VBP Games",
+      "sourcePath": "src/three/boutiqueScene3D.ts",
+      "licenseId": "VBP-Original-Commercial"
+    },
+    {
+      "id": "decor-star-print",
+      "category": "decor",
+      "slot": "wall",
+      "svgKey": "decor-star-print",
+      "viewBox": "0 0 400 500",
+      "layerOrder": [
+        "room-bg"
+      ],
+      "anchorMapping": [
+        "slot:wall"
+      ],
+      "defaultPaletteId": null,
+      "tags": [],
+      "allowedCustomerIds": [
+        "mira",
+        "pip",
+        "nia"
+      ],
+      "creator": "VBP Games",
+      "sourcePath": "src/three/boutiqueScene3D.ts",
+      "licenseId": "VBP-Original-Commercial"
+    }
+  ]
+}

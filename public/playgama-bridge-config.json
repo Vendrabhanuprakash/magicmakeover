@@ -1,0 +1,7 @@
+{
+  "platforms": {},
+  "ads": {
+    "enabled": false,
+    "minimumDelayBetweenInterstitial": 180
+  }
+}
