@@ -121,6 +121,26 @@ export const StudioScreen: React.FC<StudioScreenProps> = ({
     onRestoreDraft(previous);
   };
 
+  const handleMixLook = () => {
+    const pick = (category: Category) => {
+      const items = WARDROBE_ITEMS.filter(item => item.category === category && isItemOwned(state, item.id));
+      return items[Math.floor(Math.random() * items.length)];
+    };
+    const clothes = pick('clothes');
+    const palettes = clothes?.palettes ?? [];
+    pushUndo();
+    setTryOnId(null);
+    setLockedNoticeItem(null);
+    onRestoreDraft({
+      ...draft,
+      clothesId: clothes?.id ?? draft.clothesId,
+      paletteId: palettes[Math.floor(Math.random() * palettes.length)]?.id ?? draft.paletteId,
+      hairId: pick('hair')?.id ?? draft.hairId,
+      accessoryId: pick('accessory')?.id ?? null,
+      paintId: pick('paint')?.id ?? null,
+    });
+  };
+
   const isSelected = (item: WardrobeItem): boolean => {
     if (item.category === 'clothes') return draft.clothesId === item.id;
     if (item.category === 'hair') return draft.hairId === item.id;
@@ -129,9 +149,9 @@ export const StudioScreen: React.FC<StudioScreenProps> = ({
   };
 
   return (
-    <div className="h-[100dvh] flex flex-col bg-[#F6ECD9] text-[#412C55] overflow-hidden">
+    <div className="mmt-studio text-[#412C55]">
       {/* Compact Single-Row Top Header Matching Reference Dressing Room */}
-      <header className="pt-safe px-3 sm:px-5 py-2 border-b border-[#E5D3B3] bg-[#FFF9EE] shrink-0 z-20">
+      <header className="mmt-studio-header pt-safe px-3 sm:px-5 py-2 border-b border-[#E5D3B3] bg-[#FFF9EE] shrink-0 z-20">
         <div className="max-w-7xl mx-auto w-full flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
             <button
@@ -144,12 +164,12 @@ export const StudioScreen: React.FC<StudioScreenProps> = ({
               <span className="hidden sm:inline">Home</span>
             </button>
 
-            <div className="min-w-0 flex items-center gap-1.5 flex-wrap">
+            <div className="min-w-0 flex flex-col items-start gap-1">
               <span className="font-display text-sm sm:text-base font-extrabold text-[#412C55] truncate">
                 {activeDetails.customerName}
               </span>
               {activeDetails.requiredTags.length > 0 ? (
-                <div className="flex items-center gap-1 flex-wrap">
+                <div className="hidden sm:flex items-center gap-1 flex-wrap">
                   {activeDetails.requiredTags.map((tag) => (
                     <TagBadge key={tag} tag={tag} matched={draftTags.has(tag)} />
                   ))}
@@ -170,7 +190,7 @@ export const StudioScreen: React.FC<StudioScreenProps> = ({
               aria-label={`${state.coins} coins`}
             >
               <CoinIcon className="w-4 h-4 shrink-0" />
-              <span>+{state.coins}</span>
+              <span>{state.coins}</span>
             </div>
 
             {onToggleMute && (
@@ -204,7 +224,7 @@ export const StudioScreen: React.FC<StudioScreenProps> = ({
       </header>
 
       {/* Full-Bleed Boutique Dressing Room Stage */}
-      <main className="relative flex-1 min-h-[360px] w-full overflow-hidden bg-[#F6ECD9]">
+      <main className="mmt-stage relative w-full overflow-hidden bg-[#F6ECD9]">
         <BoutiqueViewport3D
           recipe={draft}
           expression="smile"
@@ -220,10 +240,11 @@ export const StudioScreen: React.FC<StudioScreenProps> = ({
         />
 
         {/* Floating Storybook Speech Bubble */}
-        <div className="pointer-events-none absolute top-3 left-3 sm:top-5 sm:left-[18%] lg:left-[24%] max-w-[235px] sm:max-w-[275px] rounded-2xl bg-[#FFFDF8] border border-[#E2CFA8] px-3.5 py-2.5 shadow-md z-10">
+        <div className="mmt-request pointer-events-none absolute top-3 left-3 rounded-2xl px-3 py-2 shadow-md z-10">
           <p className="text-xs sm:text-sm font-bold text-[#412C55] leading-snug">
-            “Oh, this {paletteName.toLowerCase()} {currentClothes?.name.toLowerCase()} feels so cozy and magical!”
+            “{activeDetails.line}”
           </p>
+          {activeDetails.requiredTags.length > 0 && <div className="sm:hidden flex flex-wrap gap-1 mt-1">{activeDetails.requiredTags.map(tag => <TagBadge key={tag} tag={tag} matched={draftTags.has(tag)} />)}</div>}
         </div>
 
         {/* Locked Item Popover (Try On / Open Shop) */}
@@ -243,7 +264,7 @@ export const StudioScreen: React.FC<StudioScreenProps> = ({
                     onSelectCategoryItem(lockedNoticeItem.category, lockedNoticeItem.id, lockedNoticeItem.id);
                     setLockedNoticeItem(null);
                   }}
-                  className="min-h-[38px] px-3 py-1 rounded-xl border border-[#397F79] bg-white text-xs font-bold text-[#397F79] whitespace-nowrap"
+                  className="min-h-[44px] px-3 py-1 rounded-xl border border-[#397F79] bg-white text-xs font-bold text-[#397F79] whitespace-nowrap"
                 >
                   Try On
                 </button>
@@ -251,7 +272,7 @@ export const StudioScreen: React.FC<StudioScreenProps> = ({
               <button
                 type="button"
                 onClick={() => onGoToShop(lockedNoticeItem.id)}
-                className="min-h-[38px] px-3 py-1 rounded-xl bg-[#397F79] text-white text-xs font-bold flex items-center gap-1 whitespace-nowrap"
+                className="min-h-[44px] px-3 py-1 rounded-xl bg-[#397F79] text-white text-xs font-bold flex items-center gap-1 whitespace-nowrap"
               >
                 <ShoppingBag className="w-3.5 h-3.5" />
                 <span>Open Shop</span>
@@ -260,7 +281,7 @@ export const StudioScreen: React.FC<StudioScreenProps> = ({
                 type="button"
                 onClick={() => setLockedNoticeItem(null)}
                 aria-label="Close shop notice"
-                className="min-w-[36px] min-h-[36px] rounded-lg flex items-center justify-center text-[#5E4575] hover:bg-[#412C55]/10"
+                className="min-w-[44px] min-h-[44px] rounded-lg flex items-center justify-center text-[#5E4575] hover:bg-[#412C55]/10"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -268,11 +289,15 @@ export const StudioScreen: React.FC<StudioScreenProps> = ({
           </div>
         )}
 
+      </main>
+
+      {/* Sleek Horizontal Bottom Dressing Dock Matching Reference Dressing Room */}
+      <footer className="mmt-wardrobe pb-safe">
         {/* Centered Floating Category Tabs Sitting Directly Above Bottom Dock */}
         <div
           role="tablist"
           aria-label="Wardrobe Categories"
-          className="absolute bottom-0 left-1/2 -translate-x-1/2 z-20 flex items-end gap-1 sm:gap-1.5 px-2 max-w-full overflow-x-auto lt-scroll"
+          className="mmt-category-tabs"
         >
           {CATEGORY_TABS.map((tab) => {
             const active = activeTab === tab.id;
@@ -286,10 +311,10 @@ export const StudioScreen: React.FC<StudioScreenProps> = ({
                   setActiveTab(tab.id);
                   setLockedNoticeItem(null);
                 }}
-                className={`min-h-[44px] px-3 sm:px-5 py-2 rounded-t-2xl border border-b-0 text-xs sm:text-sm font-bold whitespace-nowrap flex items-center gap-1.5 transition-all shrink-0 ${
+                className={`min-h-[44px] rounded-xl border text-xs font-bold flex flex-col items-center justify-center gap-1 transition-colors ${
                   active
-                    ? 'bg-[#FFF7EA] text-[#397F79] border-[#DECBA8] shadow-sm'
-                    : 'bg-[#F2E3CA]/95 text-[#6D4D3A] border-[#DECBA8]/75 hover:bg-[#FFF8EC]'
+                    ? 'mmt-tab-active'
+                    : 'bg-white/80 text-[#654463] border-[#E9D7E8] hover:bg-white'
                 }`}
               >
                 {tab.icon}
@@ -298,13 +323,10 @@ export const StudioScreen: React.FC<StudioScreenProps> = ({
             );
           })}
         </div>
-      </main>
 
-      {/* Sleek Horizontal Bottom Dressing Dock Matching Reference Dressing Room */}
-      <footer className="pb-safe px-2.5 sm:px-5 py-2.5 border-t border-[#DECBA8] bg-[#FFF7EA] shrink-0 z-20 shadow-[0_-6px_20px_rgba(65,44,85,0.08)]">
-        <div className="max-w-7xl mx-auto w-full flex items-center gap-2 sm:gap-3">
+        <div className="mmt-wardrobe-inner">
           {/* Left Controls: Undo + Reset */}
-          <div className="flex items-center gap-1.5 shrink-0">
+          <div className="mmt-actions">
             <button
               type="button"
               onClick={handleUndo}
@@ -313,9 +335,12 @@ export const StudioScreen: React.FC<StudioScreenProps> = ({
               className="min-h-[46px] px-3 sm:px-4 py-2 rounded-2xl border border-[#DFCBB0] bg-white text-xs sm:text-sm font-bold text-[#6D4D3A] disabled:opacity-40 flex items-center gap-1.5 shadow-xs hover:bg-[#FFFDF8] whitespace-nowrap"
             >
               <Undo2 className="w-4 h-4" aria-hidden="true" />
-              <span className="hidden sm:inline">Undo</span>
+              <span>Undo</span>
             </button>
 
+            <button type="button" onClick={handleMixLook} aria-label="Mix a new look using owned items" title="Mix a look" className="mmt-mix">
+              <Sparkles className="w-4 h-4" aria-hidden="true" /><span>Mix</span>
+            </button>
             <button
               type="button"
               onClick={() => {
@@ -330,19 +355,19 @@ export const StudioScreen: React.FC<StudioScreenProps> = ({
               className="min-w-[44px] min-h-[46px] px-2.5 py-2 rounded-2xl border border-[#DFCBB0] bg-white text-xs font-bold text-[#6D4D3A] flex items-center justify-center gap-1 shadow-xs hover:bg-[#FFFDF8]"
             >
               <RotateCcw className="w-4 h-4" aria-hidden="true" />
-              <span className="hidden md:inline">Reset</span>
+              <span className="hidden xl:inline">Reset</span>
             </button>
           </div>
 
           {/* Center Horizontal Wardrobe Strip (+ Active Dress Swatch Pills) */}
-          <div className="flex-1 min-w-0 flex items-center gap-2 overflow-x-auto lt-scroll py-0.5 px-1">
+          <div className="mmt-items lt-scroll">
             {activeTab === 'clothes' && currentPalettes.length > 0 && (
               <div
                 aria-label="Active dress color swatches"
-                className="flex flex-col items-center justify-center gap-1 px-2 py-1.5 rounded-2xl bg-white border border-[#DFCBB0] shrink-0"
+                className="mmt-swatches"
               >
-                <span className="text-[10px] font-bold text-[#6D4D3A] leading-none">Color</span>
-                <div className="grid grid-cols-2 gap-1.5">
+                <span className="text-xs font-bold text-[#654463]">Color: {paletteName}</span>
+                <div className="flex flex-wrap gap-1.5 justify-center">
                   {currentPalettes.map((pal) => {
                     const active = draft.paletteId === pal.id;
                     return (
@@ -353,7 +378,7 @@ export const StudioScreen: React.FC<StudioScreenProps> = ({
                         aria-pressed={active}
                         aria-label={`Color ${pal.name}`}
                         title={pal.name}
-                        className={`w-6 h-6 rounded-full border-2 flex items-center justify-center transition-transform ${
+                        className={`w-11 h-11 rounded-full border-2 flex items-center justify-center transition-transform ${
                           active
                             ? 'border-[#412C55] scale-110 shadow-xs'
                             : 'border-[#412C55]/25 hover:scale-105'
@@ -375,7 +400,7 @@ export const StudioScreen: React.FC<StudioScreenProps> = ({
                 aria-pressed={
                   activeTab === 'accessory' ? draft.accessoryId === null : draft.paintId === null
                 }
-                className={`min-w-[72px] min-h-[78px] p-2 rounded-2xl border-2 flex flex-col items-center justify-center gap-1 shrink-0 transition-colors ${
+                className={`mmt-item min-h-[90px] p-2 rounded-2xl border-2 flex flex-col items-center justify-center gap-1 shrink-0 transition-colors ${
                   (activeTab === 'accessory' ? draft.accessoryId === null : draft.paintId === null)
                     ? 'border-[#397F79] bg-[#E4F2F0]'
                     : 'border-[#DFCBB0] bg-white hover:bg-[#FFFDF8]'
@@ -396,7 +421,7 @@ export const StudioScreen: React.FC<StudioScreenProps> = ({
                   type="button"
                   onClick={() => handleSelectItem(item)}
                   aria-pressed={selected}
-                  className={`relative min-w-[82px] sm:min-w-[92px] min-h-[78px] px-2 py-1.5 rounded-2xl border-2 flex flex-col items-center justify-between gap-0.5 shrink-0 transition-all text-center ${
+                  className={`mmt-item relative min-h-[90px] px-2 py-2 rounded-2xl border-2 flex flex-col items-center justify-between gap-0.5 shrink-0 transition-all text-center ${
                     selected
                       ? 'border-[#397F79] bg-[#E4F2F0] shadow-xs'
                       : owned || isTryingOn
@@ -407,9 +432,9 @@ export const StudioScreen: React.FC<StudioScreenProps> = ({
                   <WardrobeThumbnail
                     item={item}
                     paletteId={item.category === 'clothes' ? draft.paletteId : undefined}
-                    className="w-11 h-11 shrink-0"
+                    className="mmt-thumbnail shrink-0"
                   />
-                  <span className="text-[10px] font-bold text-[#412C55] leading-tight whitespace-nowrap truncate max-w-[82px]">
+                  <span className="text-xs font-bold text-[#412C55] leading-tight break-words w-full">
                     {item.name}
                   </span>
 
@@ -431,7 +456,7 @@ export const StudioScreen: React.FC<StudioScreenProps> = ({
 
                   {selected && (
                     <span
-                      className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-[#397F79] text-white flex items-center justify-center shadow-xs"
+                      className="absolute top-1 right-1 w-5 h-5 rounded-full bg-[#397F79] text-white flex items-center justify-center shadow-xs"
                       aria-hidden="true"
                     >
                       <Check className="w-3 h-3" />
@@ -453,9 +478,9 @@ export const StudioScreen: React.FC<StudioScreenProps> = ({
           <button
             type="button"
             onClick={onDone}
-            className="min-h-[48px] px-4 sm:px-7 py-2.5 rounded-2xl bg-gradient-to-b from-[#55B3AC] to-[#32817B] text-white font-display font-extrabold text-sm sm:text-base hover:brightness-105 active:scale-[0.98] transition-all flex items-center justify-center gap-1.5 shadow-md shrink-0 whitespace-nowrap"
+            className="mmt-done min-h-[48px] px-4 py-2.5 rounded-2xl text-white font-display font-extrabold text-sm sm:text-base hover:brightness-105 active:scale-[0.98] transition-all flex items-center justify-center gap-1.5 shadow-md shrink-0 whitespace-nowrap"
           >
-            <span>Done!</span>
+            <span>Finish look</span>
             <Sparkles className="w-4 h-4" aria-hidden="true" />
           </button>
         </div>

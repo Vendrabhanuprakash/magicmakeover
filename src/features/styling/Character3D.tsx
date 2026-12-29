@@ -72,28 +72,9 @@ const _goalPos = new THREE.Vector3();
 const _goalTarget = new THREE.Vector3();
 const _tmpAccentColor = new THREE.Color();
 
-/**
- * ErrorBoundary around <Environment preset="apartment" /> so offline standalone
- * builds or strict Playgama CSP iframes fall back seamlessly to procedural <Lightformer> IBL.
- */
-class EnvironmentFallbackBoundary extends Component<
-  { children: React.ReactNode },
-  { hasError: boolean }
-> {
-  state = { hasError: false };
-
-  static getDerivedStateFromError() {
-    return { hasError: true };
-  }
-
-  componentDidCatch() {
-    // Expected when offline or external HDR CDN is blocked
-  }
-
-  render() {
-    if (this.state.hasError) {
-      return (
-        <Environment resolution={128} frames={1}>
+// Local studio lighting: no remote HDR download required.
+const BoutiqueEnvironment = () => (
+  <Environment resolution={128} frames={1}>
           <Lightformer
             form="rect"
             intensity={1.8}
@@ -119,11 +100,7 @@ class EnvironmentFallbackBoundary extends Component<
             target={[0, 1, 0]}
           />
         </Environment>
-      );
-    }
-    return this.props.children;
-  }
-}
+);
 
 interface RiggedCharacterMeshProps {
   recipe: OutfitRecipe;
@@ -1557,9 +1534,7 @@ export const Character3D: React.FC<Character3DProps> = ({
           <pointLight color="#FFD88E" intensity={1.0} distance={6.5} decay={1.8} position={[0, 2.2, -0.55]} />
 
           <Suspense fallback={null}>
-            <EnvironmentFallbackBoundary>
-              <Environment preset="apartment" />
-            </EnvironmentFallbackBoundary>
+            <BoutiqueEnvironment />
 
             <RiggedGLBCharacter
               recipe={recipe}

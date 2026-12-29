@@ -113,7 +113,7 @@ export const BoutiqueFallbackStage: React.FC<BoutiqueFallbackStageProps> = ({
     >
       <svg
         viewBox={viewBox}
-        preserveAspectRatio={compact ? 'xMidYMid meet' : 'xMidYMid slice'}
+        preserveAspectRatio="xMidYMid meet"
         className="w-full h-full max-h-full"
         aria-hidden="true"
       >

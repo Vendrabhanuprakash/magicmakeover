@@ -140,7 +140,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   );
 
   return (
-    <div className="min-h-[100dvh] lg:h-[100dvh] flex flex-col bg-[#FFFDF8] text-[#412C55] lg:overflow-hidden">
+    <div className="mmt-home min-h-[100dvh] lg:h-[100dvh] flex flex-col bg-[#FFFDF8] text-[#412C55] lg:overflow-hidden">
       {/* Mobile-only compact header (< lg); desktop docks header cleanly at top of right sidebar */}
       <header className="pt-safe px-3.5 py-2 border-b border-[#E5D3B3] bg-[#FFF8EC] flex lg:hidden items-center justify-between gap-2 sticky top-0 z-20 shrink-0">
         <span className="font-display text-base font-extrabold text-[#6B2D5C] whitespace-nowrap truncate">
@@ -154,7 +154,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         {/* Left 7 Columns: Edge-to-Edge Boutique Stage Showcase */}
         <section
           aria-label="Boutique Window Preview"
-          className="lg:col-span-7 relative min-h-[370px] sm:min-h-[440px] lg:min-h-0 lg:h-full overflow-hidden bg-[#F6ECD9]"
+          className="mmt-home-stage lg:col-span-7 relative overflow-hidden bg-[#F6ECD9]"
         >
           <BoutiqueViewport3D
             recipe={previewRecipe}
@@ -170,6 +170,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             ariaLabel={`${selectedCustomer.name} visiting Lantern & Thread boutique`}
           />
 
+          <div className="mmt-welcome"><span className="mmt-welcome-icon" aria-hidden="true"><Sparkles className="w-5 h-5" /></span><div><p>Welcome to the boutique</p><strong>{selectedCustomer.name} is here!</strong></div></div>
           {/* Quick Camera / Gallery Shortcut matching bottom-right camera button in Home mockup */}
           <button
             type="button"
@@ -183,7 +184,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         </section>
 
         {/* Right 5 Columns: Ivory Atelier Control Sidebar */}
-        <section className="lg:col-span-5 flex flex-col justify-between bg-[#FFFDF8] lg:border-l border-[#E5D3B3] lg:h-full lg:overflow-y-auto lt-scroll">
+        <section className="mmt-home-sidebar lg:col-span-5 flex flex-col justify-between bg-[#FFFDF8] lg:border-l border-[#E5D3B3] lg:h-full lg:overflow-y-auto lt-scroll">
           {/* Desktop Top Brand & Utilities Row */}
           <header className="hidden lg:flex items-center justify-between gap-2 px-6 py-4 border-b border-[#EFE3CE] bg-[#FFFDF8] shrink-0">
             <span className="font-display text-2xl font-extrabold text-[#6B2D5C] whitespace-nowrap tracking-tight">
@@ -193,12 +194,12 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           </header>
 
           {/* Main Customer Selection & Story Controls */}
-          <div className="flex-1 px-4 sm:px-6 py-4 flex flex-col justify-center gap-3.5 max-w-xl w-full mx-auto">
+          <div className="mmt-home-content flex-1 px-4 sm:px-6 py-4 flex flex-col justify-center gap-3.5 max-w-xl w-full mx-auto">
             {/* Customer Segmented Tab Bar */}
             <div
               role="tablist"
               aria-label="Choose a customer"
-              className="grid grid-cols-3 gap-1.5 p-1.5 rounded-2xl bg-[#F4E8D4] border border-[#E2D0B3]"
+              className="mmt-friends grid grid-cols-3 gap-2"
             >
               {CUSTOMERS.map((c) => {
                 const done = c.requests.filter((r) => state.completedRequestIds.includes(r.id)).length;
@@ -216,8 +217,8 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                     }}
                     className={`min-h-[46px] px-2.5 py-2 rounded-xl text-center transition-all ${
                       isSelected
-                        ? 'bg-white text-[#412C55] shadow-sm border border-[#DFCBB0]'
-                        : 'text-[#6A5268] hover:bg-white/60'
+                        ? 'mmt-friend-active'
+                        : 'bg-white/85 text-[#654463] border border-[#E9D7E8] hover:bg-white'
                     }`}
                   >
                     <div className="font-display text-xs sm:text-sm font-bold leading-tight whitespace-nowrap truncate">
@@ -232,11 +233,11 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             </div>
 
             {/* Primary Customer Request Card */}
-            <div className="rounded-3xl border border-[#E5D6BE] bg-white p-4 sm:p-5 shadow-sm space-y-3.5">
+            <div className="mmt-story rounded-3xl bg-white p-4 sm:p-5 space-y-3.5">
               <div className="flex items-start justify-between gap-2">
                 <div>
                   <h1 className="font-display text-lg sm:text-xl font-extrabold text-[#412C55] leading-snug">
-                    {selectedCustomer.name} — {selectedCustomer.role} · Ch. {activeStoryReq.chapter}
+                    {selectedCustomer.name}’s story
                   </h1>
                   <p className="text-xs font-medium text-[#6A5268]">
                     Chapter {activeStoryReq.chapter} of 3
@@ -264,7 +265,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                       type="button"
                       disabled={!unlocked}
                       onClick={() => setSelectedChapterId(req.id)}
-                      className={`min-h-[40px] flex-1 px-2.5 py-1.5 rounded-xl border text-xs font-bold transition-colors whitespace-nowrap ${
+                      className={`min-h-[44px] flex-1 px-2.5 py-1.5 rounded-xl border text-xs font-bold transition-colors whitespace-nowrap ${
                         active
                           ? 'bg-[#397F79] text-white border-[#397F79]'
                           : unlocked
@@ -278,7 +279,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                 })}
               </div>
 
-              <p className="text-sm sm:text-base text-[#412C55] leading-relaxed bg-[#FFF9EF] rounded-2xl p-3.5 border border-[#EFE2C8]">
+              <p className="mmt-story-line text-sm sm:text-base leading-relaxed rounded-2xl p-3.5">
                 “{activeStoryReq.line}”
               </p>
 
@@ -294,7 +295,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                   <button
                     type="button"
                     onClick={onResumeDraft}
-                    className="w-full min-h-[50px] px-5 py-3 rounded-2xl bg-gradient-to-b from-[#499D96] to-[#2F756F] text-white font-display font-bold text-base hover:brightness-105 active:scale-[0.99] transition-all flex items-center justify-center gap-2 shadow-md"
+                    className="mmt-primary w-full min-h-[52px] px-5 py-3 rounded-2xl text-white font-display font-bold text-base hover:brightness-105 active:scale-[0.99] transition-all flex items-center justify-center gap-2 shadow-md"
                   >
                     <Play className="w-4 h-4 fill-current" aria-hidden="true" />
                     <span>
@@ -324,7 +325,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                     onClick={() =>
                       guardDraftOverwrite(() => onStartStory(selectedCustomer.id, activeStoryReq.id))
                     }
-                    className="w-full min-h-[50px] px-5 py-3 rounded-2xl bg-gradient-to-b from-[#499D96] to-[#2F756F] text-white font-display font-bold text-base hover:brightness-105 active:scale-[0.99] transition-all flex items-center justify-center gap-2 shadow-md"
+                    className="mmt-primary w-full min-h-[52px] px-5 py-3 rounded-2xl text-white font-display font-bold text-base hover:brightness-105 active:scale-[0.99] transition-all flex items-center justify-center gap-2 shadow-md"
                   >
                     <Sparkles className="w-5 h-5" aria-hidden="true" />
                     <span>
@@ -385,7 +386,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                   </div>
                   <div className="min-w-0">
                     <p className="text-[11px] font-bold text-[#6A5268] truncate">
-                      Today’s Free-Style Idea:
+                      Creative idea
                     </p>
                     <p className="font-display text-sm font-extrabold text-[#412C55] truncate">
                       {dailyTheme.title}
@@ -412,7 +413,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           {/* 4-Tab Bottom Utility Strip matching Mockup */}
           <nav
             aria-label="Boutique rooms and tools"
-            className="pb-safe grid grid-cols-4 border-t border-[#E5D3B3] bg-[#FFF8EE] shrink-0"
+            className="mmt-home-nav pb-safe grid grid-cols-4 border-t border-[#E5D3B3] bg-[#FFF8EE] shrink-0"
           >
             <button
               type="button"
